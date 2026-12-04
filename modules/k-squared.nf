@@ -28,11 +28,13 @@ process KRAKEN {
         val kraken_db
 
     output:
-       tuple val(meta), path ("${meta.climb_id}_${scan_name}_kraken_out.txt"), path("${meta.climb_id}_${scan_name}_kraken_report.txt"), emit: kraken_files
+       tuple val(meta), path("${meta.climb_id}_${scan_name}_kraken_out.txt"), path("${meta.climb_id}_${scan_name}_kraken_report.txt"), path("${meta.climb_id}_${scan_name}_kraken_version.txt"), emit: kraken_files
+
 
     script:
     def input_cmd = meta.single_end ? "${reads}" : "--paired ${reads[0]} ${reads[1]}"
     """
+    kraken2 --version | head -1 > ${meta.climb_id}_${scan_name}_kraken_version.txt
     kraken2 \\
     --db ${kraken_db} \\
     --output ${meta.climb_id}_${scan_name}_kraken_out.txt \\
@@ -46,6 +48,7 @@ process KRAKEN {
     echo ${input_cmd}
     touch ${meta.climb_id}_${scan_name}_kraken_out.txt
     touch ${meta.climb_id}_${scan_name}_kraken_report.txt
+    touch ${meta.climb_id}_${scan_name}_kraken_version.txt
     """
 }
 
