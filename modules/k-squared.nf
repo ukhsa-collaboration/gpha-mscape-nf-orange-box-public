@@ -37,6 +37,7 @@ process KRAKEN {
     kraken2 --version | head -1 > ${meta.climb_id}_${scan_name}_kraken_version.txt
     kraken2 \\
     --db ${kraken_db} \\
+    --confidence ${params.kraken_confidence} \\
     --output ${meta.climb_id}_${scan_name}_kraken_out.txt \\
     --report ${meta.climb_id}_${scan_name}_kraken_report.txt \\
     ${input_cmd}
