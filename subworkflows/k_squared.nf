@@ -22,7 +22,11 @@ workflow K_SQUARED {
             r2.toString()=='' ? [meta, [r1]] : [meta, [r1, r2]]
          }
     KRAKEN(ch_reads, scan_name, kraken_db)
-    SUMMARISE_KRAKEN(KRAKEN.out.kraken_files, scan_name, kraken_db)
+    KRAKEN.out.kraken_files
+        .map { meta, kraken_out, kraken_report, version_file
+        -> tuple (meta, kraken_out, kraken_report, version_file.text) }
+        .set{ ch_kraken_outputs }
+    SUMMARISE_KRAKEN(ch_kraken_outputs, scan_name, kraken_db)
 
     emit:
     results = SUMMARISE_KRAKEN.out.results
