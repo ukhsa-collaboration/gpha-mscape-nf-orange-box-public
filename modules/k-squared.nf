@@ -78,7 +78,7 @@ process SUMMARISE_KRAKEN {
     publishDir "${params.outdir}/ksquared_${scan_name}/", mode: 'copy'
 
     input:
-        tuple val(meta), path(kraken_report), path(kraken_out)
+        tuple val(meta), path(kraken_out), path(kraken_report), val(kraken_version)
         val scan_name
         val kraken_db
 
