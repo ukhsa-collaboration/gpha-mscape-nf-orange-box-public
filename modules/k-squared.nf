@@ -83,7 +83,7 @@ process SUMMARISE_KRAKEN {
         val kraken_db
 
     output:
-        tuple val(meta), path("${meta.climb_id}_taxacounts.txt"), path("${meta.climb_id}_taxa.txt"), path("${meta.climb_id}_lineages.txt"), path("${meta.climb_id}_${scan_name}_reclassifier.kraken.json"), emit: results
+        tuple val(meta), path("${meta.climb_id}_taxacounts.txt"), path("${meta.climb_id}_taxa.txt"), path("${meta.climb_id}_lineages.txt"), path("${meta.climb_id}_${scan_name}_reclassification.analysis_fields.json"), emit: results
 
     script:
     """
@@ -100,11 +100,10 @@ process SUMMARISE_KRAKEN {
 
     stub:
     """
-    echo '{}' > ${meta.climb_id}.ksquared.${scan_name}.analysis_fields.json
     touch ${meta.climb_id}_taxacounts.txt
     touch ${meta.climb_id}_taxa.txt
     touch ${meta.climb_id}_lineages.txt
-    touch ${meta.climb_id}_${scan_name}_reclassifier.kraken.json
+    echo '{}' > ${meta.climb_id}_${scan_name}_reclassification.analysis_fields.json
     """
 
 }
