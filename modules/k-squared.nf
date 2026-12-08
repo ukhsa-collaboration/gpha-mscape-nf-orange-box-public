@@ -26,11 +26,10 @@ process KRAKEN {
     input:
         tuple val(meta), path(reads)
         val scan_name
-        val kraken_db
+        path kraken_db
 
     output:
        tuple val(meta), path("${meta.climb_id}_${scan_name}_kraken_out.txt"), path("${meta.climb_id}_${scan_name}_kraken_report.txt"), path("${meta.climb_id}_${scan_name}_kraken_version.txt"), emit: kraken_files
-
 
     script:
     def input_cmd = meta.single_end ? "${reads}" : "--paired ${reads[0]} ${reads[1]}"
