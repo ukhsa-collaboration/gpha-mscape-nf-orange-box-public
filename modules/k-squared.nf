@@ -80,7 +80,7 @@ process SUMMARISE_KRAKEN {
     input:
         tuple val(meta), path(kraken_out), path(kraken_report), val(kraken_version)
         val scan_name
-        val kraken_db
+        path kraken_db
 
     output:
         tuple val(meta), path("${meta.climb_id}_taxacounts.txt"), path("${meta.climb_id}_taxa.txt"), path("${meta.climb_id}_lineages.txt"), path("${meta.climb_id}_${scan_name}_reclassification.analysis_fields.json"), emit: results
@@ -95,7 +95,8 @@ process SUMMARISE_KRAKEN {
     --tp-database ${params.taxaplease_db} \\
     --ncbi-database ${kraken_db}/taxonomy/ \\
     --out-dir . \\
-    --server ${params.server}
+    --server ${params.server} \\
+    --methods-info "${kraken_version},${params.kraken_confidence},${kraken_db.baseName},${kraken_db}/taxonomy/,${file(params.taxaplease_db).baseName}"
     """
 
     stub:
