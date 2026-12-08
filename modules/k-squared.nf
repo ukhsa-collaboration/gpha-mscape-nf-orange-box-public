@@ -16,6 +16,7 @@ process KRAKEN {
             - meta: Sample metadata
             - kraken_out: Kraken outfile
             - kraken_report: Kraken report file
+            - kraken_version: File containing kraken version information
     */
     container 'quay.io/biocontainers/kraken2:2.17--pl5321h077b44d_0'
     label 'process_high'
@@ -64,13 +65,14 @@ process SUMMARISE_KRAKEN {
             - meta: Sample metadata - climb id
             - kraken_out: Kraken outfile
             - kraken_report: Kraken report file
+            - kraken_version: String containing kraken version
             - scan_name: Taxonomic group of interest
         Outputs:
             - meta: Sample metadata
-            - *_taxa.txt:
-            - *_taxacounts.txt:
-            - *_lineages.txt:
-            - *_reclassifier_json:
+            - *_taxa.txt: List of taxids in sample
+            - *_taxacounts.txt: List of taxids and counts in sample
+            - *_lineages.txt: Lineages for taxids in sample
+            - *_reclassification.analysis_fields.json: Onyx analysis json
     */
     container 'ghcr.io/ukhsa-collaboration/gpha-mscape-kraken-rank-reclassification:1.0.5'
     label 'process_low'
