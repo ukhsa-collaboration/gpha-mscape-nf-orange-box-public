@@ -40,6 +40,7 @@ process KRAKEN {
     --confidence ${params.kraken_confidence} \\
     --output ${meta.climb_id}_${scan_name}_kraken_out.txt \\
     --report ${meta.climb_id}_${scan_name}_kraken_report.txt \\
+    --threads ${task.cpus} \\
     ${input_cmd}
     """
 
