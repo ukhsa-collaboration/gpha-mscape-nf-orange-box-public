@@ -32,6 +32,10 @@ workflow ORANGE_BOX_ANALYSES {
                 .map { meta, json, csv -> tuple(meta, 'CLASPAR_SYLPH', json, csv) },
             UNCLASSIFIED_QC_ANALYSIS.out.results
                 .map { meta, json, files -> tuple(meta, 'UNCLASS_QC', json, files) },
+            K_SQUARED_VIRUS.out.results
+                .map { meta, json, files -> tuple(meta, 'KSQUARED_VIRUS', json, files) },
+            K_SQUARED_FUNGI.out.results
+                .map { meta, json, files -> tuple(meta, 'KSQUARED_FUNGI', json, files) },
         )
 
 
