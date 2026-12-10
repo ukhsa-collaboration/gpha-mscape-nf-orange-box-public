@@ -1,4 +1,11 @@
 # Changelog
+
+## 2026-11- v.2.0.1 - Orange box
+Update to the base.config file
+
+## Changed
+- Updated base.config to correctly allocate cpu and memory based on process labels
+
 ## 2026-11-20 v.2.0.0 - Orange Box
 Updated documentation
 ### Changes:
