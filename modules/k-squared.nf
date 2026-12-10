@@ -73,7 +73,7 @@ process SUMMARISE_KRAKEN {
             - *_lineages.txt: Lineages for taxids in sample
             - *_reclassification.analysis_fields.json: Onyx analysis json
     */
-    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-kraken-rank-reclassification:1.0.5'
+    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-kraken-rank-reclassification:1.0.7'
     label 'process_low'
     tag "${meta.climb_id}"
     publishDir "${params.outdir}/ksquared_${scan_name}/", mode: 'copy'
