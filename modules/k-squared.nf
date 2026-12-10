@@ -91,7 +91,6 @@ process SUMMARISE_KRAKEN {
     classify run-reclassification \\
     --sample-id ${meta.climb_id} \\
     --report ${kraken_report} \\
-    --results ${kraken_out} \\
     --microbe ${scan_name} \\
     --tp-database ${params.taxaplease_db} \\
     --ncbi-database ${kraken_db}/taxonomy/ \\
