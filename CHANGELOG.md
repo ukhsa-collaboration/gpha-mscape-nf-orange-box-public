@@ -1,4 +1,17 @@
 # Changelog
+
+## 2026-11-20 v.3.0.0 - Orange Box
+Adding k-squared sub-workflow to the orange box
+
+### Added:
+- K-squared module containing kraken and summarise_kraken processes
+- K-squared sub-workflow including handling of single and paired end reads
+
+### Updated
+- Updated params.config with default k-squared params
+- Workflow orange_box_analyses with k-squared virus and fungi sub-workflows
+- Workflow orange_box_analyses with virus and fungi k-squared outputs
+
 ## 2026-11-20 v.2.0.0 - Orange Box
 Updated documentation
 ### Changes:
