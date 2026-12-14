@@ -6,8 +6,9 @@ process KRAKEN {
         reads using the specified reference database.
 
         Inputs:
-            - meta: Sample metadata - climb id and bool of whether reads
-              are single or paired end
+            - meta: Sample metadata - climb id
+            - single_end: Boolean that is true if reads are single end, false
+              if they are paired end
             - reads: Path to read(s) - one path if single end, two paths
               if paired end
             - scan_name: Taxonomic group of interest
@@ -24,7 +25,7 @@ process KRAKEN {
     publishDir "${params.outdir}/ksquared_${scan_name}/", mode: 'copy'
 
     input:
-        tuple val(meta), path(reads)
+        tuple val(meta), val(single_end), path(reads)
         val scan_name
         path kraken_db
 
@@ -32,7 +33,7 @@ process KRAKEN {
        tuple val(meta), path("${meta.climb_id}_${scan_name}_kraken_out.txt"), path("${meta.climb_id}_${scan_name}_kraken_report.txt"), path("${meta.climb_id}_${scan_name}_kraken_version.txt"), emit: kraken_files
 
     script:
-    def input_cmd = meta.single_end ? "${reads}" : "--paired ${reads[0]} ${reads[1]}"
+    def input_cmd = single_end ? "${reads}" : "--paired ${reads[0]} ${reads[1]}"
     """
     kraken2 --version | head -1 > ${meta.climb_id}_${scan_name}_kraken_version.txt
     kraken2 \\
@@ -45,7 +46,7 @@ process KRAKEN {
     """
 
     stub:
-    def input_cmd = meta.single_end ? "${reads}" : "--paired ${reads[0]} ${reads[1]}"
+    def input_cmd = single_end ? "${reads}" : "--paired ${reads[0]} ${reads[1]}"
     """
     echo ${input_cmd}
     touch ${meta.climb_id}_${scan_name}_kraken_out.txt
