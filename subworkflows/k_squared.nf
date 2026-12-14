@@ -26,7 +26,8 @@ workflow K_SQUARED {
 
     emit:
     results = SUMMARISE_KRAKEN.out.results
-        .map { meta, taxacounts, taxa, lineages, json ->
-            tuple(meta, json, [taxacounts, taxa, lineages])
+        .join(KRAKEN.out.kraken_files)
+        .map { meta, taxacounts, taxa, lineages, json, kraken_out, kraken_report, kraken_version ->
+            tuple(meta, json, [taxacounts, taxa, lineages, kraken_out, kraken_report])
         }
 }
