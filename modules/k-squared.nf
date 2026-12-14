@@ -96,7 +96,7 @@ process SUMMARISE_KRAKEN {
     --ncbi-database ${kraken_db}/taxonomy/ \\
     --out-dir . \\
     --server ${params.server} \\
-    --methods-info "${kraken_version},${params.kraken_confidence},${kraken_db.baseName},${kraken_db}/taxonomy/,${file(params.taxaplease_db).baseName}"
+    --methods-info "${kraken_version.text},${params.kraken_confidence},${kraken_db.baseName},${kraken_db}/taxonomy/,${file(params.taxaplease_db).baseName}"
     """
 
     stub:
