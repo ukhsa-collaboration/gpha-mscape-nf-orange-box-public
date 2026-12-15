@@ -12,6 +12,16 @@ Adding k-squared sub-workflow to the orange box
 - Workflow orange_box_analyses with k-squared virus and fungi sub-workflows
 - Workflow orange_box_analyses with virus and fungi k-squared outputs
 
+---
+
+## 2026-11- v.2.0.1 - Orange box
+Update to the base.config file
+
+## Changed
+- Updated base.config to correctly allocate cpu and memory based on process labels
+
+---
+
 ## 2026-11-20 v.2.0.0 - Orange Box
 Updated documentation
 ### Changes:
