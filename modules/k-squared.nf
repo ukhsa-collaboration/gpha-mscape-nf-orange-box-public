@@ -21,6 +21,7 @@ process KRAKEN {
     */
     container 'quay.io/biocontainers/kraken2:2.17--pl5321h077b44d_0'
     label 'process_high'
+    label 'process_high_memory'
     tag "${meta.climb_id}"
     publishDir "${params.outdir}/ksquared_${scan_name}/", mode: 'copy'
 
