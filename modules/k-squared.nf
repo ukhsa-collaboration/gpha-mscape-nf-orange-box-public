@@ -43,6 +43,7 @@ process KRAKEN {
     --output ${meta.climb_id}_${scan_name}_kraken_out.txt \\
     --report ${meta.climb_id}_${scan_name}_kraken_report.txt \\
     --threads ${task.cpus} \\
+    --memory-mapping \\
     ${input_cmd}
     """
 
