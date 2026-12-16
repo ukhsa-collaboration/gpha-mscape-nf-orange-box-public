@@ -17,7 +17,7 @@ process FASTQ_READ_STATS {
     tag "${meta.climb_id}"
 
     // change to the gpha-mscape-fastq-read-stats container
-    container "ghcr.io/ukhsa-collaboration/gpha-mscape-fastq-read-stats:1.0.0"
+    container "ghcr.io/ukhsa-collaboration/gpha-mscape-fastq-read-stats:2.0.0"
     publishDir "${params.outdir}/unclassified_qc", mode: 'copy'
 
     input:
@@ -66,7 +66,7 @@ process CREATE_READQC_ONYX_JSON {
             - results: tuple(meta, analysis json, log file, statistics table(s))
     */
 
-    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-fastq-read-stats:latest'
+    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-fastq-read-stats:2.0.0'
     label "process_low"
     tag "${meta.climb_id}"
     publishDir "${params.outdir}/unclassified_qc", mode: 'copy'
