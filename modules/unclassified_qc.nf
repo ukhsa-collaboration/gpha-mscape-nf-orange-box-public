@@ -83,7 +83,6 @@ process CREATE_READQC_ONYX_JSON {
         -i ${meta.climb_id} \\
         -s ${params.server} \\
         -o . \\
-        -p "${workflow.manifest.name}, ${workflow.manifest.version}, ${workflow.manifest.homePage}" \\
         -f ${stats_list} \\
         -r ${qc_text}
     """
