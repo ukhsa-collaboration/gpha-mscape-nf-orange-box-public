@@ -1,6 +1,19 @@
 # Changelog
 
-## 2026-11-20 v.3.0.0 - Orange Box
+## 2026-12-16 v3.0.1 - Orange Box
+### Updated
+- Bumped container versions for processes in unclassified_qc module
+- Bumped container version for summarise_kraken in ksquared module
+
+### Fixed
+- Package metadata for unclassified qc now taken from package metadata
+  rather than passing orange box version via CLI.
+- Bumped containers correct error handling for the onyx call to get versions in
+  ksquared and unclassified qc.
+
+---
+
+## 2026-12-15 v.3.0.0 - Orange Box
 Adding k-squared sub-workflow to the orange box
 
 ### Added:
@@ -14,7 +27,7 @@ Adding k-squared sub-workflow to the orange box
 
 ---
 
-## 2026-11- v.2.0.1 - Orange box
+## 2026-12-15 v.2.0.1 - Orange box
 Update to the base.config file
 
 ## Changed
