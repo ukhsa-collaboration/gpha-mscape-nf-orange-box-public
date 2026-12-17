@@ -19,7 +19,7 @@ process KRAKEN {
             - kraken_report: Kraken report file
             - kraken_version: File containing kraken version information
     */
-    container 'quay.io/biocontainers/kraken2:2.17--pl5321h077b44d_0'
+    container 'quay.io/biocontainers/kraken2:2.17.2--pl5321h3be2455_0'
     label 'process_high'
     label 'process_high_memory'
     tag "${meta.climb_id}"
