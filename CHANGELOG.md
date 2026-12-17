@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-17 v3.0.2 - Orange Box
+### Updated
+- Kraken container to most recent release
+
+### Fixed
+- Change container labels from 'latest' to pinned versions so versions of
+  containers and the orange box version are explicity linked.
+
+---
+
 ## 2026-12-16 v3.0.1 - Orange Box
 ### Updated
 - Bumped container versions for processes in unclassified_qc module
