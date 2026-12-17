@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 v3.0.3 - Orange Box
+
+### Fixed
+- fastqc_read_stats command corrected as was producing empty files
+
+---
+
 ## 2026-12-17 v3.0.2 - Orange Box
 ### Updated
 - Kraken container to most recent release
