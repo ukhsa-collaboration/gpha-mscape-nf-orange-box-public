@@ -21,7 +21,6 @@ workflow UNCLASSIFIED_QC_ANALYSIS {
         tuple(meta, reads)
     }
     .filter { meta, reads -> !reads.isEmpty() }
-    //ch_reads_unclass.view { it -> "input_data: ${it}" }
     FASTQ_READ_STATS(ch_reads_unclass)
 
     ch_readqc = FASTQ_READ_STATS.out.readQC

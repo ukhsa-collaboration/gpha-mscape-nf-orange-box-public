@@ -33,7 +33,6 @@ process FASTQ_READ_STATS {
         "fastq_read_stats \"${fq}\" > \"${fq}.stats\" 2> fastq_stdout_r${i + 1}.txt || status=1"
     }.join('\n    ')
 
-    //commands.view { it -> "foo: command: ${it}" }
     """
     status=0
     ${commands}
