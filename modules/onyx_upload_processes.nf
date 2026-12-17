@@ -10,7 +10,7 @@ process FIRST_ONYX_WRITE {
             - temp_analysis_id: tuple(meta, analysis_name, temp analysis id file)
             - funnel_logs: transfer log
     */
-    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-onyx-analysis-helper:latest'
+    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-onyx-analysis-helper:0.6.8'
     label "process_single"
     tag "${meta.climb_id}:${analysis_name}"
     publishDir "${params.outdir}/funnel", mode: "copy"
@@ -56,7 +56,7 @@ process S3_UPLOAD {
             - s3_location_json: tuple(meta, analysis_name, s3 location json)
             - funnel_logs: transfer log
     */
-    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-onyx-analysis-helper:latest'
+    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-onyx-analysis-helper:0.6.8'
     label "process_single"
     tag "${meta.climb_id}:${analysis_name}"
     publishDir "${params.outdir}/funnel", mode: "copy"
@@ -105,7 +105,7 @@ process FINAL_ONYX_UPDATE {
             - analysis_id: tuple(meta, analysis_name, final analysis id file)
             - funnel_logs: transfer log
     */
-    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-onyx-analysis-helper:latest'
+    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-onyx-analysis-helper:0.6.8'
     label "process_single"
     tag "${meta.climb_id}:${analysis_name}"
     publishDir "${params.outdir}/funnel", mode: "copy"
@@ -151,7 +151,7 @@ process PUBLISH_ONYX {
         Outputs:
             - publish_logs: log file
     */
-    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-onyx-analysis-helper:latest'
+    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-onyx-analysis-helper:0.6.8'
     label "process_single"
     tag "${meta.climb_id}"
     publishDir "${params.outdir}/funnel", mode: "copy"

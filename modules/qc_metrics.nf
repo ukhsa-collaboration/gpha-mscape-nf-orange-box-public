@@ -17,7 +17,7 @@ process QC_SAMPLE {
 
 
     */
-    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-sample-qc:latest'
+    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-sample-qc:0.2.3'
     label "process_single"
     tag "${meta.climb_id}"
     publishDir "${params.outdir}/qc_sample", mode: "copy"

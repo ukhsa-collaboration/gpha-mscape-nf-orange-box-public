@@ -16,7 +16,7 @@ process CLASPAR {
             - kraken:   tuple(meta, analysis_json, genera_csv, species_csv)
             - sylph:    tuple(meta, analysis_json, csv)
     */
-    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-orangebox-claspar:latest'
+    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-orangebox-claspar:v3.0.2'
     label "process_low"
     tag "${meta.climb_id}"
     publishDir "${params.outdir}/claspar", mode: "copy"
