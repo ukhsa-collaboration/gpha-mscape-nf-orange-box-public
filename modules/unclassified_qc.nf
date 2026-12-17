@@ -30,13 +30,14 @@ process FASTQ_READ_STATS {
     def read_list = reads instanceof List ? reads : [reads]
 
     def commands  = read_list.withIndex().collect { fq, i ->
-        "fastq_read_stats.py \"${fq}\" > \"${fq}.stats\" 2> fastq_stdout_r${i + 1}.txt || status=1"
+        "fastq_read_stats \"${fq}\" > \"${fq}.stats\" 2> fastq_stdout_r${i + 1}.txt || status=1"
     }.join('\n    ')
+
+    //commands.view { it -> "foo: command: ${it}" }
     """
     status=0
-    echo ${commands}
     ${commands}
-    wc -l fastq_stdout_r${i + 1}.txt
+
     if [ \$status -eq 0 ]; then
         echo "True" > readQC_complete.txt
     else

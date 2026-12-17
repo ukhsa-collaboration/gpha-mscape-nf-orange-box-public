@@ -9,16 +9,20 @@ workflow UNCLASSIFIED_QC_ANALYSIS {
 
     main:
 
-    ch_reads = sample_ch
-        .map { meta ->
-            def reads = [meta.unclassified_reads_1, meta.unclassified_reads_2]
-                .findAll { r -> r }
-                .collect { r -> file(r) }
-            tuple(meta, reads)
-         }
-        .filter { _meta, reads -> reads }
-    print(ch_reads)
-    FASTQ_READ_STATS(ch_reads)
+    ch_reads_unclass = sample_ch
+    .map { meta ->
+        def reads = meta
+            .findAll { key, value ->
+                key.toString().contains('unclassified_reads') && value
+            }
+            .values()
+            .collect { value -> file(value) }
+
+        tuple(meta, reads)
+    }
+    .filter { meta, reads -> !reads.isEmpty() }
+    //ch_reads_unclass.view { it -> "input_data: ${it}" }
+    FASTQ_READ_STATS(ch_reads_unclass)
 
     ch_readqc = FASTQ_READ_STATS.out.readQC
         .map { meta, readQC_file, stats_files ->
