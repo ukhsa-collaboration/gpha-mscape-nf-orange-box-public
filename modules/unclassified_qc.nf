@@ -34,8 +34,9 @@ process FASTQ_READ_STATS {
     }.join('\n    ')
     """
     status=0
+    echo ${commands}
     ${commands}
-
+    wc -l fastq_stdout_r${i + 1}.txt
     if [ \$status -eq 0 ]; then
         echo "True" > readQC_complete.txt
     else
