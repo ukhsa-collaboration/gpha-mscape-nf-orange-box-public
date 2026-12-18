@@ -11,13 +11,9 @@ workflow UNCLASSIFIED_QC_ANALYSIS {
 
     ch_reads_unclass = sample_ch
     .map { meta ->
-        def reads = meta
-            .findAll { key, value ->
-                key.toString().contains('unclassified_reads') && value
-            }
-            .values()
-            .collect { value -> file(value) }
-
+        def reads = [meta.unclassified_reads_1, meta.unclassified_reads_2]
+            .findAll { r -> r }
+            .collect { r -> file(r) }
         tuple(meta, reads)
     }
     .filter { meta, reads -> !reads.isEmpty() }
