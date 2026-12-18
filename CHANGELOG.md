@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-18 v3.0.4 - Orange Box
+
+### Fixed
+- Revert to old logic to find unclassified reads files by explicitly selecting
+  them. This prevents a bug where other read fractions with unclassified in
+  the name could be picked up if they are present in a submitted samplesheet.
+
+---
+
 ## 2026-12-17 v3.0.3 - Orange Box
 
 ### Fixed
