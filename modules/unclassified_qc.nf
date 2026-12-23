@@ -65,7 +65,7 @@ process CREATE_READQC_ONYX_JSON {
     publishDir "${params.outdir}/unclassified_qc", mode: 'copy'
 
     input:
-    tuple val(meta), val(qc_text), path(stats_list)
+    tuple val(meta), path(stats_list)
 
     output:
     tuple val(meta), path("${meta.climb_id}.unclassified_readQC.analysis_fields.json"), path("${meta.climb_id}.unclassified.readQC.analysis_fields.log.txt"), path(stats_list), emit: results
@@ -77,7 +77,6 @@ process CREATE_READQC_ONYX_JSON {
         -s ${params.server} \\
         -o . \\
         -f ${stats_list} \\
-        -r ${qc_text}
     """
 
     stub:
