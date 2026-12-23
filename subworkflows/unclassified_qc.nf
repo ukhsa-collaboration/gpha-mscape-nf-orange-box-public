@@ -28,7 +28,6 @@ workflow UNCLASSIFIED_QC_ANALYSIS {
     CREATE_READQC_ONYX_JSON(ch_readqc)
 
     emit:
-    // tuple(meta, analysis_json, [log, stats...])
     results = CREATE_READQC_ONYX_JSON.out.results
         .map { meta, json, log, stats -> tuple(meta, json, [log] + [stats].flatten()) }
 }
