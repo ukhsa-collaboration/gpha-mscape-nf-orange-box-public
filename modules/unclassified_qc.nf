@@ -24,7 +24,7 @@ process FASTQ_READ_STATS {
     tuple val(meta), path(reads)
 
     output:
-    tuple val(meta), path("readQC_complete.txt"), path("*.stats"), emit: readQC
+    tuple val(meta), path("*.stats"), emit: readQC
 
     script:
     def read_list = reads instanceof List ? reads : [reads]
@@ -34,14 +34,7 @@ process FASTQ_READ_STATS {
     }.join('\n    ')
 
     """
-    status=0
     ${commands}
-
-    if [ \$status -eq 0 ]; then
-        echo "True" > readQC_complete.txt
-    else
-        echo "False" > readQC_complete.txt
-    fi
     """
 
     stub:
@@ -49,7 +42,6 @@ process FASTQ_READ_STATS {
     def touches   = read_list.collect { fq -> "touch \"${fq}.stats\"" }.join('\n    ')
     """
     ${touches}
-    echo "True" > readQC_complete.txt
     """
 }
 
