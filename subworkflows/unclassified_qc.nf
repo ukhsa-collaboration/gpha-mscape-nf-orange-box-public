@@ -20,9 +20,9 @@ workflow UNCLASSIFIED_QC_ANALYSIS {
     FASTQ_READ_STATS(ch_reads_unclass)
 
     ch_readqc = FASTQ_READ_STATS.out.readQC
-        .map { meta, readQC_file, stats_files ->
+        .map { meta, stats_files ->
             def stats_list = (stats_files instanceof List) ? stats_files : [stats_files]
-            tuple(meta, readQC_file.text.trim(), stats_list)
+            tuple(meta, stats_list)
         }
 
     CREATE_READQC_ONYX_JSON(ch_readqc)
