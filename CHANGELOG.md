@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-23 - v3.0.5 - Orange Box
+Remove error handling logic from unclassified qc fastq_read_stats module. The
+logic to handle empty fastq files is now included in the fastq_read_stats repo.
+Any other errors when running the process will now cause the process to fail
+which is the desired behaviour.
+
+### Updated
+- Bumped fastq_read_stats container to v3.0.0 which includes updated error handling
+
+### Removes
+- read_qc file from unclassified qc module and subworkflow
+
+---
+
 ## 2026-12-18 v3.0.4 - Orange Box
 
 ### Fixed
