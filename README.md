@@ -20,10 +20,12 @@ nextflow run ukhsa-collaboration/gpha-mscape-nf-orange-box-public
     --samplesheet <path/to/samplesheet.csv> \
     --taxaplease_db <path/to/db> \
     --profiles_json <path/to/profiles> \
+    --k2_virus_db <path/to/db> \
+    --k2_fungi_db <path/to/db> \
     --onyx_upload false
 ```
 
-This will create all of the outputs in `results` directort, or you can specify an output location with `--output_dir <path/to/output>` argument.
+This will create all of the outputs in `results` directory, or you can specify an output location with `--output_dir <path/to/output>` argument.
 
 ### Push to Onyx
 
@@ -40,6 +42,8 @@ nextflow run /ukhsa-collaboration/gpha-mscape-nf-orange-box-public \
     --samplesheet <samplesheet> \
     --taxaplease_db <path_to_database> \
     --profiles_json <path_to_profiles_json> \
+    --k2_virus_db <path/to/db> \
+    --k2_fungi_db <path/to/db> \
     --onyx_upload true \
     --bucket <bucket> \
     -e.ONYX_TOKEN=$ONYX_TOKEN

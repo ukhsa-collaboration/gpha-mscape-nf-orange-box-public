@@ -17,30 +17,24 @@ process FASTQ_READ_STATS {
     tag "${meta.climb_id}"
 
     // change to the gpha-mscape-fastq-read-stats container
-    container "ghcr.io/ukhsa-collaboration/gpha-mscape-fastq-read-stats:1.0.0"
+    container "ghcr.io/ukhsa-collaboration/gpha-mscape-fastq-read-stats:3.0.0"
     publishDir "${params.outdir}/unclassified_qc", mode: 'copy'
 
     input:
     tuple val(meta), path(reads)
 
     output:
-    tuple val(meta), path("readQC_complete.txt"), path("*.stats"), emit: readQC
+    tuple val(meta), path("*.stats"), emit: readQC
 
     script:
     def read_list = reads instanceof List ? reads : [reads]
 
     def commands  = read_list.withIndex().collect { fq, i ->
-        "fastq_read_stats.py \"${fq}\" > \"${fq}.stats\" 2> fastq_stdout_r${i + 1}.txt || status=1"
+        "fastq_read_stats \"${fq}\" > \"${fq}.stats\" 2> fastq_stdout_r${i + 1}.txt || status=1"
     }.join('\n    ')
-    """
-    status=0
-    ${commands}
 
-    if [ \$status -eq 0 ]; then
-        echo "True" > readQC_complete.txt
-    else
-        echo "False" > readQC_complete.txt
-    fi
+    """
+    ${commands}
     """
 
     stub:
@@ -48,7 +42,6 @@ process FASTQ_READ_STATS {
     def touches   = read_list.collect { fq -> "touch \"${fq}.stats\"" }.join('\n    ')
     """
     ${touches}
-    echo "True" > readQC_complete.txt
     """
 }
 
@@ -66,13 +59,13 @@ process CREATE_READQC_ONYX_JSON {
             - results: tuple(meta, analysis json, log file, statistics table(s))
     */
 
-    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-fastq-read-stats:latest'
+    container 'ghcr.io/ukhsa-collaboration/gpha-mscape-fastq-read-stats:3.0.0'
     label "process_low"
     tag "${meta.climb_id}"
     publishDir "${params.outdir}/unclassified_qc", mode: 'copy'
 
     input:
-    tuple val(meta), val(qc_text), path(stats_list)
+    tuple val(meta), path(stats_list)
 
     output:
     tuple val(meta), path("${meta.climb_id}.unclassified_readQC.analysis_fields.json"), path("${meta.climb_id}.unclassified.readQC.analysis_fields.log.txt"), path(stats_list), emit: results
@@ -83,9 +76,7 @@ process CREATE_READQC_ONYX_JSON {
         -i ${meta.climb_id} \\
         -s ${params.server} \\
         -o . \\
-        -p "${workflow.manifest.name}, ${workflow.manifest.version}, ${workflow.manifest.homePage}" \\
         -f ${stats_list} \\
-        -r ${qc_text}
     """
 
     stub:
