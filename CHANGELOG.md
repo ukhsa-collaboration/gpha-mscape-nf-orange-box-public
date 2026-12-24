@@ -15,6 +15,8 @@ which is the desired behaviour.
 
 - read_qc file from unclassified qc module and subworkflow
 
+---
+
 ## 2026-12-18 - v3.0.4 - Orange Box
 
 ### Fixed
@@ -23,11 +25,15 @@ which is the desired behaviour.
   them. This prevents a bug where other read fractions with unclassified in
   the name could be picked up if they are present in a submitted samplesheet.
 
+---
+
 ## 2026-12-17 - v3.0.3 - Orange Box
 
 ### Fixed
 
 - fastqc_read_stats command corrected as was producing empty files
+
+---
 
 ## 2026-12-17 - v3.0.2 - Orange Box
 
@@ -39,6 +45,8 @@ which is the desired behaviour.
 
 - Change container labels from 'latest' to pinned versions so versions of
   containers and the orange box version are explicity linked.
+
+---
 
 ## 2026-12-16 - v3.0.1 - Orange Box
 
@@ -53,6 +61,8 @@ which is the desired behaviour.
   rather than passing orange box version via CLI.
 - Bumped containers correct error handling for the onyx call to get versions in
   ksquared and unclassified qc.
+
+---
 
 ## 2026-12-15 - v3.0.0 - Orange Box
 
@@ -69,6 +79,8 @@ Adding k-squared sub-workflow to the orange box
 - Workflow orange_box_analyses with k-squared virus and fungi sub-workflows
 - Workflow orange_box_analyses with virus and fungi k-squared outputs
 
+---
+
 ## 2026-12-15 - v2.0.1 - Orange box
 
 Update to the base.config file
@@ -76,6 +88,8 @@ Update to the base.config file
 ### Changed
 
 - Updated base.config to correctly allocate cpu and memory based on process labels
+
+---
 
 ## 2026-11-20 - v2.0.0 - Orange Box
 
@@ -89,6 +103,8 @@ Updated documentation
 ### Added
 
 - DEV.md file to describe how to add new analyses into Orange Box.
+
+---
 
 ## 2026-11-20 - v1.1.0 - Orange Box
 
@@ -104,6 +120,8 @@ Merging refactor/unclassified-qc with pre-production branch
 
 - Gatekeep before any onyx interactions
 
+---
+
 ## 2026-11-18 - v1.0.5 - Orange Box
 
 Merging refactor/unclassified-qc with pre-production branch
@@ -118,6 +136,8 @@ Merging refactor/unclassified-qc with pre-production branch
 - Unclassified-qc processes
 - Profiles for resources
 - Upload of unclassified-qc processes
+
+---
 
 ## 2026-11-18 - v1.0.4 - Orange Box
 
@@ -135,6 +155,8 @@ Merging feat/samplesheet with pre-production branch
 - Python scripts in bin (no longer used)
 - Tests no longer used
 - Removed docker file
+
+---
 
 ## v1.0.0 - Orange Box
 
@@ -156,6 +178,8 @@ pushing to Onyx.
 - pipeline_trace file to the nextflow.config
 - added (optional) subworkflow for onyx upload
 - skip_onyx_upload param added
+
+---
 
 ## Pre-v1.0.0 March 2026 - ClasPar
 
